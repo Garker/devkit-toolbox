@@ -58,7 +58,7 @@ export function DeveloperToolbox() {
           ))}
           {!filteredGroups.length && <div className="nav-empty">没有找到工具</div>}
         </nav>
-        <footer className="sidebar-footer"><div className="local-badge"><span />本地优先处理</div><p>新增工具只需注册并挂载组件</p></footer>
+        {/* <footer className="sidebar-footer"><div className="local-badge"><span />本地优先处理</div><p>新增工具只需注册并挂载组件</p></footer> */}
       </aside>
       {sidebarOpen && <button className="sidebar-backdrop" onClick={() => setSidebarOpen(false)} aria-label="关闭菜单" type="button" />}
       <section className="main-stage">
