@@ -110,14 +110,14 @@ button {
 }
 
 .brand strong {
-  font-size: 16px;
+  font-size: 18px;
   letter-spacing: -0.3px;
 }
 
 .brand span {
   color: var(--muted-2);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.6px;
   text-transform: uppercase;
 }
@@ -164,7 +164,7 @@ button {
 }
 
 .sidebar-search input {
-  font-size: 12px;
+  font-size: 14px;
 }
 
 input::placeholder,
@@ -176,7 +176,7 @@ textarea::placeholder {
   padding: 2px 5px;
   color: var(--muted-2);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 10px;
   background: var(--panel-3);
   border: 1px solid var(--border);
   border-radius: 5px;
@@ -196,7 +196,7 @@ textarea::placeholder {
 .nav-group h2 {
   margin: 0 9px 6px;
   color: var(--muted-2);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 650;
   letter-spacing: 0.9px;
   text-transform: uppercase;
@@ -210,7 +210,7 @@ textarea::placeholder {
   margin: 2px 0;
   padding: 9px 10px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
   text-align: left;
   background: transparent;
   border: 1px solid transparent;
@@ -237,7 +237,7 @@ textarea::placeholder {
 .nav-empty {
   padding: 40px 14px;
   color: var(--muted-2);
-  font-size: 12px;
+  font-size: 13px;
   text-align: center;
 }
 
@@ -252,7 +252,7 @@ textarea::placeholder {
   align-items: center;
   gap: 7px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .local-badge span {
@@ -266,7 +266,7 @@ textarea::placeholder {
 .sidebar-footer p {
   margin: 7px 0 0;
   color: var(--muted-2);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .sidebar-backdrop {
@@ -295,7 +295,7 @@ textarea::placeholder {
   align-items: center;
   gap: 8px;
   color: var(--muted-2);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .topbar-path strong {
@@ -353,14 +353,14 @@ textarea::placeholder {
   margin-bottom: 10px;
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.25px;
 }
 
 .tool-header h1 {
   margin: 0;
-  font-size: clamp(28px, 4vw, 40px);
+  font-size: clamp(32px, 4vw, 44px);
   font-weight: 680;
   letter-spacing: -1.6px;
   line-height: 1.1;
@@ -369,7 +369,7 @@ textarea::placeholder {
 .tool-header p {
   margin: 12px 0 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.7;
 }
 
@@ -407,7 +407,7 @@ textarea::placeholder {
 .filter-tabs button {
   padding: 6px 10px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   background: transparent;
   border: 0;
   border-radius: 6px;
@@ -427,9 +427,9 @@ textarea::placeholder {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  min-height: 32px;
+  min-height: 36px;
   padding: 7px 11px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   border: 1px solid transparent;
   border-radius: 8px;
@@ -485,10 +485,10 @@ textarea::placeholder {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 38px;
+  min-height: 42px;
   padding: 0 13px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   background: var(--panel-2);
   border-bottom: 1px solid var(--border);
 }
@@ -496,7 +496,7 @@ textarea::placeholder {
 .editor-label span:last-child {
   color: var(--muted-2);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .code-editor {
@@ -507,7 +507,7 @@ textarea::placeholder {
   padding: 16px;
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.65;
   background: transparent;
   border: 0;
@@ -528,7 +528,7 @@ textarea::placeholder {
   gap: 8px;
   margin-bottom: 12px;
   padding: 10px 12px;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
   border: 1px solid;
   border-radius: 8px;
@@ -572,7 +572,7 @@ textarea::placeholder {
 .metric-label,
 .fingerprint-content span {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .ip-hero > strong {
@@ -586,7 +586,7 @@ textarea::placeholder {
 .inline-error {
   margin: -10px 0 18px;
   color: var(--red);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .info-grid {
@@ -607,12 +607,12 @@ textarea::placeholder {
 
 .info-card span {
   color: var(--muted-2);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .info-card strong {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 550;
 }
 
@@ -647,7 +647,7 @@ textarea::placeholder {
 .fingerprint-content code {
   overflow: hidden;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -682,13 +682,13 @@ textarea::placeholder {
 
 .fingerprint-item span {
   color: var(--muted-2);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .fingerprint-item strong {
   overflow: hidden;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -709,7 +709,7 @@ textarea::placeholder {
 }
 
 .search-field input {
-  font-size: 11px;
+  font-size: 13px;
   outline: 0;
 }
 
@@ -740,7 +740,7 @@ textarea::placeholder {
 
 .status-row > strong {
   font-family: var(--font-mono);
-  font-size: 19px;
+  font-size: 21px;
 }
 
 .status-2 > strong { color: var(--green); }
@@ -750,20 +750,20 @@ textarea::placeholder {
 
 .status-row h2 {
   margin: 0 0 3px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
 }
 
 .status-row p {
   margin: 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .status-row > span {
   padding: 4px 7px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
   background: var(--panel-2);
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -772,7 +772,7 @@ textarea::placeholder {
 .empty-state {
   padding: 70px 20px;
   color: var(--muted-2);
-  font-size: 11px;
+  font-size: 13px;
   text-align: center;
   background: var(--panel);
   border: 1px solid var(--border);
@@ -813,13 +813,13 @@ textarea::placeholder {
 .regex-card-top > span {
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.7px;
 }
 
 .regex-card h2 {
   margin: 10px 0;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -830,7 +830,7 @@ textarea::placeholder {
   padding: 10px;
   color: #b9c3d8;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.5;
   background: var(--panel-2);
   border: 1px solid var(--border);
@@ -844,7 +844,7 @@ textarea::placeholder {
 .regex-card p {
   margin: 10px 0 0;
   color: var(--muted-2);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .regex-builder {
@@ -864,7 +864,7 @@ textarea::placeholder {
   padding: 8px 0;
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
   background: transparent;
   border: 0;
   outline: 0;
@@ -911,21 +911,21 @@ textarea::placeholder {
 .match-item strong {
   color: var(--muted-2);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .match-item code {
   overflow: hidden;
   color: var(--green);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .match-item span {
   color: var(--muted-2);
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .empty-state.small {
