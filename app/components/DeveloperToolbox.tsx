@@ -7,6 +7,7 @@ import { CodeFormatter } from "../tools/CodeFormatter";
 import { HttpStatus } from "../tools/HttpStatus";
 import { JsonEscape } from "../tools/JsonEscape";
 import { JsonFormatter } from "../tools/JsonFormatter";
+import { KeyboardMap } from "../tools/KeyboardMap";
 import { PublicIp } from "../tools/PublicIp";
 import { RegexLibrary } from "../tools/RegexLibrary";
 import { RegexTester } from "../tools/RegexTester";
@@ -17,6 +18,7 @@ const toolComponents: Record<ToolId, React.ComponentType> = {
   "json-format": JsonFormatter,
   "json-escape": JsonEscape,
   "code-format": CodeFormatter,
+  "keyboard-map": KeyboardMap,
   "public-ip": PublicIp,
   "browser-fingerprint": BrowserFingerprint,
   "http-status": HttpStatus,

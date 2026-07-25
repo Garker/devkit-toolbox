@@ -6,6 +6,7 @@ export type ToolId =
   | "json-format"
   | "json-escape"
   | "code-format"
+  | "keyboard-map"
   | "public-ip"
   | "browser-fingerprint"
   | "http-status"

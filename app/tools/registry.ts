@@ -3,6 +3,7 @@ import {
   Code2,
   Fingerprint,
   Globe2,
+  Keyboard,
   ListChecks,
   Regex,
   ShieldCheck,
@@ -44,6 +45,15 @@ export const tools: ToolDefinition[] = [
     category: "代码工具",
     icon: Code2,
     keywords: ["html", "javascript", "css", "python", "prettier"],
+  },
+  {
+    id: "keyboard-map",
+    name: "键盘映射",
+    shortName: "键盘映射",
+    description: "捕获按键并查看键盘事件映射",
+    category: "代码工具",
+    icon: Keyboard,
+    keywords: ["keyboard", "key", "code", "keycode", "快捷键", "键盘", "键位"],
   },
   {
     id: "public-ip",
