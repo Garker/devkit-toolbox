@@ -1,11 +1,11 @@
 "use client";
 
-import { Keyboard, Radio, Trash2 } from "lucide-react";
+import { Radio, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { CopyButton, ToolHeader } from "./shared";
 
 interface KeySnapshot {
-  id: number;
+  id: string;
   key: string;
   code: string;
   keyCode: number;
@@ -16,8 +16,96 @@ interface KeySnapshot {
   combo: string;
 }
 
+interface KeySpec {
+  code: string;
+  label: string;
+  secondary?: string;
+  units?: number;
+  className?: string;
+}
+
 const modifierKeys = new Set(["Alt", "Control", "Meta", "Shift"]);
 const locationNames = ["标准", "左侧", "右侧", "数字键盘"];
+
+const functionKeys: (KeySpec | null)[] = [
+  { code: "Escape", label: "Esc" },
+  null,
+  { code: "F1", label: "F1" }, { code: "F2", label: "F2" }, { code: "F3", label: "F3" }, { code: "F4", label: "F4" },
+  null,
+  { code: "F5", label: "F5" }, { code: "F6", label: "F6" }, { code: "F7", label: "F7" }, { code: "F8", label: "F8" },
+  null,
+  { code: "F9", label: "F9" }, { code: "F10", label: "F10" }, { code: "F11", label: "F11" }, { code: "F12", label: "F12" },
+  null,
+  { code: "PrintScreen", label: "PrtSc" }, { code: "ScrollLock", label: "Lock" }, { code: "Pause", label: "Pause" },
+];
+
+const typingRows: KeySpec[][] = [
+  [
+    { code: "Backquote", label: "`", secondary: "~" },
+    { code: "Digit1", label: "1", secondary: "!" }, { code: "Digit2", label: "2", secondary: "@" },
+    { code: "Digit3", label: "3", secondary: "#" }, { code: "Digit4", label: "4", secondary: "$" },
+    { code: "Digit5", label: "5", secondary: "%" }, { code: "Digit6", label: "6", secondary: "^" },
+    { code: "Digit7", label: "7", secondary: "&" }, { code: "Digit8", label: "8", secondary: "*" },
+    { code: "Digit9", label: "9", secondary: "(" }, { code: "Digit0", label: "0", secondary: ")" },
+    { code: "Minus", label: "-", secondary: "_" }, { code: "Equal", label: "=", secondary: "+" },
+    { code: "Backspace", label: "Backspace", units: 2 },
+  ],
+  [
+    { code: "Tab", label: "Tab", units: 1.5 },
+    ..."QWERTYUIOP".split("").map((letter) => ({ code: `Key${letter}`, label: letter })),
+    { code: "BracketLeft", label: "[", secondary: "{" }, { code: "BracketRight", label: "]", secondary: "}" },
+    { code: "Backslash", label: "\\", secondary: "|", units: 1.5 },
+  ],
+  [
+    { code: "CapsLock", label: "Caps Lock", units: 1.75 },
+    ..."ASDFGHJKL".split("").map((letter) => ({ code: `Key${letter}`, label: letter })),
+    { code: "Semicolon", label: ";", secondary: ":" }, { code: "Quote", label: "'", secondary: "\"" },
+    { code: "Enter", label: "Enter", units: 2.25 },
+  ],
+  [
+    { code: "ShiftLeft", label: "Shift", units: 2.25 },
+    ..."ZXCVBNM".split("").map((letter) => ({ code: `Key${letter}`, label: letter })),
+    { code: "Comma", label: ",", secondary: "<" }, { code: "Period", label: ".", secondary: ">" },
+    { code: "Slash", label: "/", secondary: "?" },
+    { code: "ShiftRight", label: "Shift", units: 2.75 },
+  ],
+  [
+    { code: "ControlLeft", label: "Ctrl", units: 1.25 }, { code: "MetaLeft", label: "Cmd", units: 1.25 },
+    { code: "AltLeft", label: "Option", units: 1.25 }, { code: "Space", label: "", units: 6.25 },
+    { code: "AltRight", label: "Option", units: 1.25 }, { code: "MetaRight", label: "Cmd", units: 1.25 },
+    { code: "ContextMenu", label: "Menu", units: 1.25 }, { code: "ControlRight", label: "Ctrl", units: 1.25 },
+  ],
+];
+
+const navigationRows: KeySpec[][] = [
+  [
+    { code: "Insert", label: "Ins" }, { code: "Home", label: "Home" }, { code: "PageUp", label: "PgUp" },
+  ],
+  [
+    { code: "Delete", label: "Del" }, { code: "End", label: "End" }, { code: "PageDown", label: "PgDn" },
+  ],
+];
+
+const arrowKeys: KeySpec[] = [
+  { code: "ArrowUp", label: "↑", className: "key--arrow-up" },
+  { code: "ArrowLeft", label: "←", className: "key--arrow-left" },
+  { code: "ArrowDown", label: "↓", className: "key--arrow-down" },
+  { code: "ArrowRight", label: "→", className: "key--arrow-right" },
+];
+
+const numpadKeys: KeySpec[] = [
+  { code: "NumLock", label: "Num", secondary: "Lock" },
+  { code: "NumpadDivide", label: "/" },
+  { code: "NumpadMultiply", label: "*" },
+  { code: "NumpadSubtract", label: "−" },
+  { code: "Numpad7", label: "7" }, { code: "Numpad8", label: "8" }, { code: "Numpad9", label: "9" },
+  { code: "NumpadAdd", label: "+", className: "key--numpad-plus" },
+  { code: "Numpad4", label: "4" }, { code: "Numpad5", label: "5" }, { code: "Numpad6", label: "6" },
+  { code: "Numpad1", label: "1" }, { code: "Numpad2", label: "2" }, { code: "Numpad3", label: "3" },
+  { code: "NumpadEnter", label: "Enter", className: "key--numpad-enter" },
+  { code: "Numpad0", label: "0", className: "key--numpad-zero" },
+  { code: "NumpadDecimal", label: "." },
+];
 
 function readableKey(key: string) {
   if (key === " ") return "Space";
@@ -43,7 +131,7 @@ function snapshotFromEvent(event: React.KeyboardEvent<HTMLElement>): KeySnapshot
     : [...modifiers, key].join(" + ");
 
   return {
-    id: Date.now(),
+    id: `${Date.now()}-${event.code}`,
     key,
     code: event.code || "Unidentified",
     keyCode: event.keyCode,
@@ -59,6 +147,7 @@ export function KeyboardMap() {
   const [current, setCurrent] = useState<KeySnapshot | null>(null);
   const [history, setHistory] = useState<KeySnapshot[]>([]);
   const [activeCodes, setActiveCodes] = useState<string[]>([]);
+  const [pressedCodes, setPressedCodes] = useState<string[]>([]);
   const [focused, setFocused] = useState(false);
 
   const serialized = useMemo(() => current ? JSON.stringify({
@@ -77,6 +166,7 @@ export function KeyboardMap() {
     const next = snapshotFromEvent(event);
     setCurrent(next);
     setActiveCodes((codes) => codes.includes(next.code) ? codes : [...codes, next.code]);
+    setPressedCodes((codes) => codes.includes(next.code) ? codes : [...codes, next.code]);
     if (!event.repeat) {
       setHistory((items) => [next, ...items].slice(0, 8));
     }
@@ -84,6 +174,7 @@ export function KeyboardMap() {
 
   function handleKeyUp(event: React.KeyboardEvent<HTMLElement>) {
     event.preventDefault();
+    event.stopPropagation();
     setActiveCodes((codes) => codes.filter((code) => code !== event.code));
   }
 
@@ -91,6 +182,24 @@ export function KeyboardMap() {
     setCurrent(null);
     setHistory([]);
     setActiveCodes([]);
+    setPressedCodes([]);
+  }
+
+  function renderKey(key: KeySpec) {
+    const isPressed = pressedCodes.includes(key.code);
+    const isActive = activeCodes.includes(key.code);
+    return (
+      <kbd
+        className={`keyboard-key ${isPressed ? "pressed" : ""} ${isActive ? "active" : ""} ${key.className || ""}`}
+        key={key.code}
+        style={key.units ? { "--key-width": `${44 * key.units + 4 * (key.units - 1)}px` } as React.CSSProperties : undefined}
+        title={key.code}
+        aria-label={`${key.label || "空格"}：${key.code}${isPressed ? "，已按下" : ""}`}
+      >
+        {key.secondary && <span>{key.secondary}</span>}
+        <strong>{key.label}</strong>
+      </kbd>
+    );
   }
 
   return (
@@ -98,23 +207,25 @@ export function KeyboardMap() {
       <ToolHeader
         eyebrow="代码工具 / KEYBOARD"
         title="键盘映射"
-        description="捕获浏览器键盘事件，查看逻辑按键、物理键位、键码和组合键，快速定位跨平台快捷键问题。"
+        description="按下任意按键，在完整键盘上查看物理键位；按过的键会持续高亮，直到清除记录。"
       />
 
       <div className="keyboard-toolbar">
-        <p><Radio size={14} />所有检测都在当前浏览器本地完成</p>
+        <p><Radio size={14} />{focused ? "正在监听键盘输入" : "点击键盘区域开始检测"} · 已点亮 {pressedCodes.length} 个键</p>
         <div className="toolbar-actions">
           <CopyButton text={serialized} label="复制事件" />
-          <button className="button ghost" type="button" onClick={clear} disabled={!current && !history.length}>
+          <button className="button ghost" type="button" onClick={clear} disabled={!pressedCodes.length}>
             <Trash2 size={15} />
-            清除记录
+            清除高亮
           </button>
         </div>
       </div>
 
       <section
-        className={`key-capture ${focused ? "focused" : ""}`}
+        className={`keyboard-board ${focused ? "focused" : ""}`}
         tabIndex={0}
+        autoFocus
+        onClick={(event) => event.currentTarget.focus()}
         onFocus={() => setFocused(true)}
         onBlur={() => {
           setFocused(false);
@@ -122,20 +233,36 @@ export function KeyboardMap() {
         }}
         onKeyDown={handleKeyDown}
         onKeyUp={handleKeyUp}
-        aria-label="键盘按键捕获区域"
+        aria-label="完整键盘按键检测区域"
       >
-        <div className="capture-status">
-          <span />
-          {focused ? "正在监听" : "点击此区域开始"}
-        </div>
-        <div className="capture-icon"><Keyboard size={27} /></div>
-        <strong>{current?.combo || "按下任意按键"}</strong>
-        <p>{current ? `物理键位：${current.code}` : "支持单键、组合键和数字键盘"}</p>
-        {!!activeCodes.length && (
-          <div className="active-keys" aria-label="当前按下的键">
-            {activeCodes.map((code) => <kbd key={code}>{code}</kbd>)}
+        <div className="keyboard-scroll">
+          <div className="keyboard-layout">
+            <div className="keyboard-function-row">
+              {functionKeys.map((key, index) => key
+                ? renderKey(key)
+                : <span className="keyboard-spacer" key={`spacer-${index}`} />)}
+            </div>
+            <div className="keyboard-body">
+              <div className="typing-cluster">
+                {typingRows.map((row, index) => (
+                  <div className="keyboard-row" key={`typing-${index}`}>{row.map(renderKey)}</div>
+                ))}
+              </div>
+              <div className="navigation-cluster">
+                {navigationRows.map((row, index) => (
+                  <div className="keyboard-row" key={`navigation-${index}`}>{row.map(renderKey)}</div>
+                ))}
+                <div className="arrow-cluster">{arrowKeys.map(renderKey)}</div>
+              </div>
+              <div className="numpad-cluster">{numpadKeys.map(renderKey)}</div>
+            </div>
           </div>
-        )}
+        </div>
+        <div className="keyboard-legend">
+          <span><i className="legend-pressed" />曾按下</span>
+          <span><i className="legend-active" />正在按住</span>
+          <strong>{current ? `${current.combo} · ${current.code}` : "等待输入"}</strong>
+        </div>
       </section>
 
       <div className="key-metrics">
