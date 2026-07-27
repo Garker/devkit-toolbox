@@ -13,22 +13,36 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BrowserFingerprint } from "../tools/BrowserFingerprint";
+import { Base64Tool } from "../tools/Base64Tool";
 import { CodeFormatter } from "../tools/CodeFormatter";
+import { CronGenerator } from "../tools/CronGenerator";
 import { HttpStatus } from "../tools/HttpStatus";
 import { JsonEscape } from "../tools/JsonEscape";
 import { JsonFormatter } from "../tools/JsonFormatter";
+import { JsonToTypeScript } from "../tools/JsonToTypeScript";
+import { JsonToZod } from "../tools/JsonToZod";
 import { KeyboardMap } from "../tools/KeyboardMap";
 import { PublicIp } from "../tools/PublicIp";
 import { RegexLibrary } from "../tools/RegexLibrary";
 import { RegexTester } from "../tools/RegexTester";
+import { TimestampConverter } from "../tools/TimestampConverter";
+import { UnicodeConverter } from "../tools/UnicodeConverter";
+import { UrlEncoder } from "../tools/UrlEncoder";
 import { toolsByCategory } from "../tools/registry";
 import type { ToolId } from "../tools/types";
 
 const toolComponents: Record<ToolId, React.ComponentType> = {
   "json-format": JsonFormatter,
   "json-escape": JsonEscape,
+  "json-typescript": JsonToTypeScript,
+  "json-zod": JsonToZod,
+  "base64": Base64Tool,
+  "url-encode": UrlEncoder,
+  "unicode": UnicodeConverter,
   "code-format": CodeFormatter,
   "keyboard-map": KeyboardMap,
+  "timestamp": TimestampConverter,
+  "cron": CronGenerator,
   "public-ip": PublicIp,
   "browser-fingerprint": BrowserFingerprint,
   "http-status": HttpStatus,
@@ -224,7 +238,7 @@ export function DeveloperToolbox() {
               setSelectedIndex(0);
             }}
             onKeyDown={handlePaletteKeys}
-            placeholder="搜索 JSON、HTTP、正则或代码工具"
+            placeholder="搜索 JSON、Base64、时间或代码工具"
             aria-label="搜索全部工具"
             aria-controls="palette-results"
             aria-activedescendant={
@@ -266,7 +280,7 @@ export function DeveloperToolbox() {
             <div className="palette-empty">
               <Search size={20} />
               <strong>没有匹配的工具</strong>
-              <span>试试“JSON”“状态码”或“正则”。</span>
+              <span>试试“JSON”“Base64”或“时间戳”。</span>
             </div>
           )}
         </div>

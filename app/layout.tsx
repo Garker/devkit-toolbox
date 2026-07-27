@@ -26,17 +26,17 @@ export async function generateMetadata(): Promise<Metadata> {
       default: "DevKit — 开发者工具集",
       template: "%s · DevKit",
     },
-    description: "快速、可靠、注重隐私的在线开发者工具集。",
+    description: "快速、可靠、注重隐私的 JSON、编码、时间与代码工具集。",
     openGraph: {
       title: "DevKit — 开发者工具集",
-      description: "JSON、代码格式化、HTTP 与正则工具，一个页面全部搞定。",
+      description: "JSON、Base64、Unicode、时间戳、Cron 与代码工具，一个页面全部搞定。",
       type: "website",
       images: [{ url: imageUrl, width: 1680, height: 945, alt: "DevKit 开发者工具集" }],
     },
     twitter: {
       card: "summary_large_image",
       title: "DevKit — 开发者工具集",
-      description: "JSON、代码格式化、HTTP 与正则工具，一个页面全部搞定。",
+      description: "JSON、Base64、Unicode、时间戳、Cron 与代码工具，一个页面全部搞定。",
       images: [imageUrl],
     },
   };
