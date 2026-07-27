@@ -1,0 +1,14 @@
+{
+  "date": "2026-07-28",
+  "font_stack": "Geist + Geist Mono via next/font",
+  "palette": "Existing dark/light application themes",
+  "motion": "motion-cut; no motion library installed",
+  "spacing": "Existing CSS spacing, normalized to a 4pt Hallmark scale",
+  "framework": "Next.js 16 + React 19 + Tailwind CSS 4",
+  "preserve": [
+    "Geist font loading",
+    "dark/light theme behavior",
+    "existing tool routes and component ownership",
+    "tool interaction logic"
+  ]
+}
