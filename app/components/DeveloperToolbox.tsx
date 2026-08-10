@@ -22,6 +22,7 @@ import { JsonFormatter } from "../tools/JsonFormatter";
 import { JsonToTypeScript } from "../tools/JsonToTypeScript";
 import { JsonToZod } from "../tools/JsonToZod";
 import { KeyboardMap } from "../tools/KeyboardMap";
+import { MermaidFlowchart } from "../tools/MermaidFlowchart";
 import { PublicIp } from "../tools/PublicIp";
 import { RegexLibrary } from "../tools/RegexLibrary";
 import { RegexTester } from "../tools/RegexTester";
@@ -40,6 +41,7 @@ const toolComponents: Record<ToolId, React.ComponentType> = {
   "url-encode": UrlEncoder,
   "unicode": UnicodeConverter,
   "code-format": CodeFormatter,
+  "mermaid-flowchart": MermaidFlowchart,
   "keyboard-map": KeyboardMap,
   "timestamp": TimestampConverter,
   "cron": CronGenerator,

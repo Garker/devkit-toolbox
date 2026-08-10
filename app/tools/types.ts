@@ -17,6 +17,7 @@ export type ToolId =
   | "url-encode"
   | "unicode"
   | "code-format"
+  | "mermaid-flowchart"
   | "keyboard-map"
   | "timestamp"
   | "cron"

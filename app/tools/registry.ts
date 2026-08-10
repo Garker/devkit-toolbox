@@ -6,6 +6,7 @@ import {
   FileJson2,
   Fingerprint,
   Globe2,
+  GitBranch,
   Keyboard,
   ListChecks,
   Regex,
@@ -97,6 +98,15 @@ export const tools: ToolDefinition[] = [
     category: "代码工具",
     icon: Code2,
     keywords: ["html", "javascript", "css", "python", "prettier"],
+  },
+  {
+    id: "mermaid-flowchart",
+    name: "Mermaid 流程图",
+    shortName: "Mermaid 流程图",
+    description: "将 Mermaid 源码实时转换为流程图",
+    category: "代码工具",
+    icon: GitBranch,
+    keywords: ["mermaid", "flowchart", "diagram", "svg", "流程图"],
   },
   {
     id: "keyboard-map",
