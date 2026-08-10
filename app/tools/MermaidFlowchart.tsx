@@ -11,6 +11,7 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
+import { prepareSvgForDownload } from "./mermaidExport";
 import { ToolHeader } from "./shared";
 
 const sample = `flowchart LR
@@ -215,7 +216,10 @@ export function MermaidFlowchart() {
 
   function downloadSvg() {
     if (!svg) return;
-    const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+    const downloadableSvg = prepareSvgForDownload(svg);
+    const blob = new Blob([downloadableSvg], {
+      type: "image/svg+xml;charset=utf-8",
+    });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
