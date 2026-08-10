@@ -2695,7 +2695,7 @@ button[data-state="success"] {
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 */
 /* Hallmark · component: Mermaid flowchart workbench · genre: modern-minimal · theme: Cobalt
  * states: default · hover · focus · active · disabled · loading · error · success
- * contrast: pass (40–41)
+ * interaction: wheel-zoom · pointer-pan · keyboard-pan · contrast: pass (40–41) · mobile: pass (34, 49, 50–57)
  */
 .mermaid-live-status {
   display: inline-flex;
@@ -2761,6 +2761,19 @@ button[data-state="success"] {
   border-bottom: var(--rule-thin) solid var(--border);
 }
 
+.mermaid-preview-title {
+  display: inline-flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.mermaid-interaction-hint {
+  display: none;
+  color: var(--muted-2);
+  font-size: var(--text-xs);
+}
+
 .mermaid-zoom {
   display: inline-flex;
   align-items: center;
@@ -2807,6 +2820,22 @@ button[data-state="success"] {
   background-image: linear-gradient(var(--border) var(--rule-thin), var(--color-transparent) var(--rule-thin)),
     linear-gradient(90deg, var(--border) var(--rule-thin), var(--color-transparent) var(--rule-thin));
   background-size: var(--space-lg) var(--space-lg);
+}
+
+.mermaid-canvas.is-draggable {
+  cursor: grab;
+  overscroll-behavior: contain;
+  touch-action: none;
+}
+
+.mermaid-canvas.is-panning {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.mermaid-preview-card:has(.mermaid-canvas:focus-visible) {
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 var(--rule-focus) var(--accent-soft);
 }
 
 .mermaid-placeholder,
@@ -2860,7 +2889,7 @@ button[data-state="success"] {
 }
 
 .mermaid-diagram {
-  min-width: 16rem;
+  min-width: 0;
   margin-inline: auto;
   transform-origin: top center;
 }
@@ -2876,6 +2905,12 @@ button[data-state="success"] {
   .mermaid-zoom button:hover:not(:disabled) {
     color: var(--text);
     background: var(--panel-3);
+  }
+}
+
+@media (min-width: 40rem) {
+  .mermaid-interaction-hint {
+    display: inline;
   }
 }
 
