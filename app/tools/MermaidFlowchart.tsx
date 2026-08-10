@@ -22,6 +22,21 @@ const sample = `flowchart LR
 
 type RenderState = "idle" | "rendering" | "success" | "error";
 
+const MIN_ZOOM = 50;
+const MAX_ZOOM = 200;
+
+type PanGesture = {
+  pointerId: number;
+  startX: number;
+  startY: number;
+  scrollLeft: number;
+  scrollTop: number;
+};
+
+function clampZoom(value: number) {
+  return Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, value));
+}
+
 function toSrgbHex(color: string) {
   const match = color.match(
     /^oklch\(\s*([\d.]+)(%)?\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*[\d.]+%?)?\s*\)$/i,
@@ -72,7 +87,11 @@ export function MermaidFlowchart() {
   const [zoom, setZoom] = useState(100);
   const [copied, setCopied] = useState(false);
   const [themeRevision, setThemeRevision] = useState(0);
+  const [isPanning, setIsPanning] = useState(false);
   const workspaceRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const zoomRef = useRef(100);
+  const panGestureRef = useRef<PanGesture | null>(null);
   const renderId = useId().replace(/:/g, "");
   const requestIdRef = useRef(0);
 
@@ -107,8 +126,9 @@ export function MermaidFlowchart() {
           startOnLoad: false,
           securityLevel: "strict",
           theme: "base",
+          htmlLabels: true,
           fontFamily: styles.fontFamily,
-          flowchart: { htmlLabels: false, curve: "basis" },
+          flowchart: { curve: "basis" },
           themeVariables: {
             background: color("--panel"),
             primaryColor: color("--accent-soft"),
@@ -143,6 +163,50 @@ export function MermaidFlowchart() {
     return () => window.clearTimeout(timeout);
   }, [renderId, source, themeRevision]);
 
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const handleWheel = (event: WheelEvent) => {
+      const diagram = canvas.querySelector<HTMLElement>(".mermaid-diagram");
+      if (!diagram) return;
+
+      event.preventDefault();
+
+      const deltaPixels =
+        event.deltaMode === WheelEvent.DOM_DELTA_LINE
+          ? event.deltaY * 16
+          : event.deltaMode === WheelEvent.DOM_DELTA_PAGE
+            ? event.deltaY * canvas.clientHeight
+            : event.deltaY;
+      const boundedDelta = Math.min(100, Math.max(-100, deltaPixels));
+      const currentZoom = zoomRef.current;
+      const nextZoom =
+        Math.round(clampZoom(currentZoom - boundedDelta * 0.15) * 10) / 10;
+
+      if (nextZoom === currentZoom) return;
+
+      const before = diagram.getBoundingClientRect();
+      const anchorX = before.width
+        ? (event.clientX - before.left) / before.width
+        : 0.5;
+      const anchorY = before.height
+        ? (event.clientY - before.top) / before.height
+        : 0.5;
+
+      diagram.style.width = `${nextZoom}%`;
+      zoomRef.current = nextZoom;
+      setZoom(nextZoom);
+
+      const after = diagram.getBoundingClientRect();
+      canvas.scrollLeft += after.left + anchorX * after.width - event.clientX;
+      canvas.scrollTop += after.top + anchorY * after.height - event.clientY;
+    };
+
+    canvas.addEventListener("wheel", handleWheel, { passive: false });
+    return () => canvas.removeEventListener("wheel", handleWheel);
+  }, []);
+
   async function copySource() {
     await navigator.clipboard.writeText(source);
     setCopied(true);
@@ -164,8 +228,9 @@ export function MermaidFlowchart() {
     setSource("");
     setSvg("");
     setError("");
-    setZoom(100);
+    updateZoom(100);
     setRenderState("idle");
+    canvasRef.current?.scrollTo({ left: 0, top: 0 });
   }
 
   function changeSource(nextSource: string) {
@@ -177,6 +242,87 @@ export function MermaidFlowchart() {
       setSvg("");
       setRenderState("idle");
     }
+  }
+
+  function updateZoom(nextZoom: number) {
+    const clampedZoom = clampZoom(nextZoom);
+    zoomRef.current = clampedZoom;
+    setZoom(clampedZoom);
+  }
+
+  function startPan(event: React.PointerEvent<HTMLDivElement>) {
+    if (!svg || event.button !== 0) return;
+
+    event.preventDefault();
+    event.currentTarget.focus({ preventScroll: true });
+    event.currentTarget.setPointerCapture(event.pointerId);
+    panGestureRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      scrollLeft: event.currentTarget.scrollLeft,
+      scrollTop: event.currentTarget.scrollTop,
+    };
+    setIsPanning(true);
+  }
+
+  function movePan(event: React.PointerEvent<HTMLDivElement>) {
+    const gesture = panGestureRef.current;
+    if (!gesture || gesture.pointerId !== event.pointerId) return;
+
+    event.preventDefault();
+    event.currentTarget.scrollLeft =
+      gesture.scrollLeft - (event.clientX - gesture.startX);
+    event.currentTarget.scrollTop =
+      gesture.scrollTop - (event.clientY - gesture.startY);
+  }
+
+  function endPan(event: React.PointerEvent<HTMLDivElement>) {
+    const gesture = panGestureRef.current;
+    if (!gesture || gesture.pointerId !== event.pointerId) return;
+
+    panGestureRef.current = null;
+    setIsPanning(false);
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+  }
+
+  function handleCanvasKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (!svg) return;
+
+    const panDistance = event.shiftKey ? 120 : 48;
+    const canvas = event.currentTarget;
+
+    switch (event.key) {
+      case "ArrowLeft":
+        canvas.scrollLeft -= panDistance;
+        break;
+      case "ArrowRight":
+        canvas.scrollLeft += panDistance;
+        break;
+      case "ArrowUp":
+        canvas.scrollTop -= panDistance;
+        break;
+      case "ArrowDown":
+        canvas.scrollTop += panDistance;
+        break;
+      case "+":
+      case "=":
+        updateZoom(zoomRef.current + 25);
+        break;
+      case "-":
+      case "_":
+        updateZoom(zoomRef.current - 25);
+        break;
+      case "0":
+        updateZoom(100);
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
   }
 
   const statusLabel =
@@ -235,21 +381,58 @@ export function MermaidFlowchart() {
 
         <section className="mermaid-preview-card" aria-busy={renderState === "rendering"}>
           <div className="mermaid-preview-bar">
-            <span>流程图预览</span>
+            <span className="mermaid-preview-title">
+              <span>流程图预览</span>
+              <span className="mermaid-interaction-hint">
+                滚轮缩放 · 拖拽移动
+              </span>
+            </span>
             <div className="mermaid-zoom" aria-label="流程图缩放">
-              <button type="button" onClick={() => setZoom((value) => Math.max(50, value - 25))} disabled={!svg || zoom === 50} aria-label="缩小流程图">
+              <button
+                type="button"
+                onClick={() => updateZoom(zoomRef.current - 25)}
+                disabled={!svg || zoom <= MIN_ZOOM}
+                aria-label="缩小流程图"
+              >
                 <Minus size={15} />
               </button>
-              <button className="mermaid-zoom-value" type="button" onClick={() => setZoom(100)} disabled={!svg} aria-label="将流程图恢复为百分之百">
-                {zoom}%
+              <button
+                className="mermaid-zoom-value"
+                type="button"
+                onClick={() => updateZoom(100)}
+                disabled={!svg}
+                aria-label="将流程图恢复为百分之百"
+              >
+                {Math.round(zoom)}%
               </button>
-              <button type="button" onClick={() => setZoom((value) => Math.min(200, value + 25))} disabled={!svg || zoom === 200} aria-label="放大流程图">
+              <button
+                type="button"
+                onClick={() => updateZoom(zoomRef.current + 25)}
+                disabled={!svg || zoom >= MAX_ZOOM}
+                aria-label="放大流程图"
+              >
                 <Plus size={15} />
               </button>
             </div>
           </div>
 
-          <div className="mermaid-canvas">
+          <div
+            ref={canvasRef}
+            className={`mermaid-canvas${svg ? " is-draggable" : ""}${isPanning ? " is-panning" : ""}`}
+            role="region"
+            tabIndex={svg ? 0 : -1}
+            aria-label="流程图画布。使用鼠标滚轮缩放，拖拽移动；键盘方向键平移，加号或减号缩放，数字零复位。"
+            aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight + - 0"
+            onPointerDown={startPan}
+            onPointerMove={movePan}
+            onPointerUp={endPan}
+            onPointerCancel={endPan}
+            onLostPointerCapture={() => {
+              panGestureRef.current = null;
+              setIsPanning(false);
+            }}
+            onKeyDown={handleCanvasKeyDown}
+          >
             {renderState === "rendering" && !svg && (
               <div className="mermaid-placeholder" role="status">
                 <LoaderCircle aria-hidden="true" size={22} />
