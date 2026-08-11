@@ -27,6 +27,10 @@ export async function generateMetadata(): Promise<Metadata> {
       template: "%s · DevKit",
     },
     description: "快速、可靠、注重隐私的 JSON、编码、时间与代码工具集。",
+    icons: {
+      icon: [{ url: "/devkit-icon.svg", type: "image/svg+xml" }],
+      shortcut: "/devkit-icon.svg",
+    },
     openGraph: {
       title: "DevKit — 开发者工具集",
       description: "JSON、Base64、Unicode、时间戳、Cron 与代码工具，一个页面全部搞定。",
